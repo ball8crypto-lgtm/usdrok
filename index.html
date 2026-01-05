@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>USD1 Fair Launch</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Archivo+Black&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #000000;
+            color: #ffffff;
+            font-family: 'Space Mono', monospace;
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Layered lines design */
+        .line-section {
+            border-top: 1px solid #ffffff;
+            padding: 40px 0;
+            position: relative;
+            transition: all 0.4s ease;
+        }
+
+        .line-section:hover {
+            border-top-width: 2px;
+            padding-left: 20px;
+        }
+
+        .line-section::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 0;
+            height: 1px;
+            background: #ffffff;
+            transition: width 0.6s ease;
+        }
+
+        .line-section:hover::before {
+            width: 100%;
+        }
+
+        .line-section:first-child {
+            border-top: none;
+            padding-top: 0;
+        }
+
+        .logo-section {
+            text-align: center;
+            padding: 80px 0 60px 0;
+            border-bottom: 3px solid #ffffff;
+            position: relative;
+        }
+
+        .logo {
+            font-family: 'Archivo Black', sans-serif;
+            font-size: clamp(4rem, 15vw, 12rem);
+            font-weight: 900;
+            letter-spacing: -0.02em;
+            color: #ffffff;
+            line-height: 0.9;
+            margin-bottom: 20px;
+            animation: flicker 5s infinite;
+        }
+
+        @keyframes flicker {
+            0%, 100% { opacity: 1; }
+            93% { opacity: 1; }
+            94% { opacity: 0.7; }
+            95% { opacity: 1; }
+            97% { opacity: 0.8; }
+            98% { opacity: 1; }
+        }
+
+        .subtitle {
+            font-size: clamp(1rem, 2.5vw, 1.5rem);
+            font-weight: 400;
+            letter-spacing: 0.3em;
+            color: #ffffff;
+            opacity: 0.8;
+        }
+
+        .cta-section {
+            text-align: center;
+            padding: 60px 0;
+        }
+
+        .cta-button {
+            display: inline-block;
+            font-family: 'Space Mono', monospace;
+            font-size: clamp(1.2rem, 3vw, 2rem);
+            font-weight: 700;
+            color: #000000;
+            background: #ffffff;
+            padding: 30px 60px;
+            text-decoration: none;
+            letter-spacing: 0.05em;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border: 3px solid #ffffff;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: #000000;
+            transition: left 0.4s ease;
+            z-index: -1;
+        }
+
+        .cta-button:hover {
+            color: #ffffff;
+            letter-spacing: 0.1em;
+        }
+
+        .cta-button:hover::before {
+            left: 0;
+        }
+
+        .info-section {
+            padding: 50px 0;
+        }
+
+        .info-line {
+            font-size: clamp(1.2rem, 3vw, 2.5rem);
+            font-weight: 400;
+            line-height: 1.6;
+            margin: 30px 0;
+            position: relative;
+            padding-left: 40px;
+            opacity: 0;
+            transform: translateX(-30px);
+            animation: slideIn 0.6s ease forwards;
+        }
+
+        .info-line:nth-child(1) { animation-delay: 0.2s; }
+        .info-line:nth-child(2) { animation-delay: 0.4s; }
+        .info-line:nth-child(3) { animation-delay: 0.6s; }
+        .info-line:nth-child(4) { animation-delay: 0.8s; }
+
+        @keyframes slideIn {
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .info-line::before {
+            content: '—';
+            position: absolute;
+            left: 0;
+            font-weight: 700;
+        }
+
+        .highlight {
+            font-weight: 700;
+            text-decoration: underline;
+            text-decoration-thickness: 2px;
+            text-underline-offset: 8px;
+        }
+
+        .features-section {
+            padding: 60px 0;
+        }
+
+        .feature-line {
+            display: flex;
+            align-items: baseline;
+            padding: 30px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+            cursor: default;
+        }
+
+        .feature-line:hover {
+            padding-left: 30px;
+            border-bottom-color: #ffffff;
+        }
+
+        .feature-number {
+            font-family: 'Archivo Black', sans-serif;
+            font-size: clamp(2rem, 5vw, 4rem);
+            font-weight: 900;
+            margin-right: 40px;
+            min-width: 80px;
+            line-height: 1;
+        }
+
+        .feature-content {
+            flex: 1;
+        }
+
+        .feature-title {
+            font-family: 'Archivo Black', sans-serif;
+            font-size: clamp(1.5rem, 3vw, 2.5rem);
+            font-weight: 900;
+            margin-bottom: 10px;
+            letter-spacing: 0.05em;
+        }
+
+        .feature-desc {
+            font-size: clamp(1rem, 2vw, 1.3rem);
+            opacity: 0.8;
+            line-height: 1.6;
+        }
+
+        /* Animated lines in background */
+        .bg-lines {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .bg-line {
+            position: absolute;
+            width: 100%;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.1);
+            animation: moveLine 20s linear infinite;
+        }
+
+        .bg-line:nth-child(1) { top: 10%; animation-delay: 0s; }
+        .bg-line:nth-child(2) { top: 30%; animation-delay: 3s; }
+        .bg-line:nth-child(3) { top: 50%; animation-delay: 6s; }
+        .bg-line:nth-child(4) { top: 70%; animation-delay: 9s; }
+        .bg-line:nth-child(5) { top: 90%; animation-delay: 12s; }
+
+        @keyframes moveLine {
+            0% {
+                transform: translateX(-100%);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .feature-line {
+                flex-direction: column;
+            }
+            
+            .feature-number {
+                margin-bottom: 20px;
+            }
+
+            .info-line {
+                padding-left: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-lines">
+        <div class="bg-line"></div>
+        <div class="bg-line"></div>
+        <div class="bg-line"></div>
+        <div class="bg-line"></div>
+        <div class="bg-line"></div>
+    </div>
+
+    <div class="container">
+        <div class="logo-section">
+            <h1 class="logo">USDROK</h1>
+            <p class="subtitle">INSTANT FAIR LAUNCHES</p>
+        </div>
+
+        <div class="line-section cta-section">
+            <a href="https://x.com/usdrok" target="_blank" rel="noopener noreferrer" class="cta-button">
+                MENTION @usdrok ON X
+            </a>
+        </div>
+
+        <div class="line-section info-section">
+            <div class="info-line">
+                Mention <span class="highlight">@usdrok</span> on X
+            </div>
+            <div class="info-line">
+                Include: Name / $Ticker / Image / Links
+            </div>
+            <div class="info-line">
+                Launch USD1 pairs <span class="highlight">instantly</span>
+            </div>
+            <div class="info-line">
+                <span class="highlight">1 USD1 buy fee</span> = Fair launches
+            </div>
+        </div>
+
+        <div class="line-section features-section">
+            <div class="feature-line">
+                <div class="feature-number">01</div>
+                <div class="feature-content">
+                    <div class="feature-title">INSTANT</div>
+                    <div class="feature-desc">Launch your pairs in seconds with no delays</div>
+                </div>
+            </div>
+            
+            <div class="feature-line">
+                <div class="feature-number">02</div>
+                <div class="feature-content">
+                    <div class="feature-title">FAIR</div>
+                    <div class="feature-desc">Equal opportunity for everyone in the launch</div>
+                </div>
+            </div>
+            
+            <div class="feature-line">
+                <div class="feature-number">03</div>
+                <div class="feature-content">
+                    <div class="feature-title">SIMPLE</div>
+                    <div class="feature-desc">Just 1 USD1 buy fee to get started</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Enhanced hover effects for line sections
+        document.querySelectorAll('.line-section').forEach(section => {
+            section.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateX(10px)';
+            });
+            section.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateX(0)';
+            });
+        });
+
+        // Feature line interactions
+        document.querySelectorAll('.feature-line').forEach(line => {
+            line.addEventListener('mouseenter', function() {
+                this.style.transform = 'scale(1.02)';
+            });
+            line.addEventListener('mouseleave', function() {
+                this.style.transform = 'scale(1)';
+            });
+        });
+    </script>
+</body>
+</html>
